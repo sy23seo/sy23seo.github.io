@@ -275,12 +275,12 @@ strong, b { font-weight: 600; }
   width: 2px;
   background: var(--border);
 }
-.timeline li {
+.timeline > li {
   position: relative;
   padding: 0 0 30px;
 }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {         /* the dot on the rail */
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li::before {         /* the dot on the rail */
   content: "";
   position: absolute;
   left: -30px;
@@ -291,7 +291,7 @@ strong, b { font-weight: 600; }
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--bg);
 }
-.section.alt .timeline li::before { box-shadow: 0 0 0 4px var(--bg-alt); }
+.section.alt .timeline > li::before { box-shadow: 0 0 0 4px var(--bg-alt); }
 .timeline .when {
   display: block;
   color: var(--accent);
@@ -439,6 +439,100 @@ a.pub-title:hover::after { opacity: 1; color: var(--accent); }
   .section h2 { font-size: 30px; margin-bottom: 32px; }
   .about p { font-size: 18px; }
   .nav-links { display: none; }
-  .timeline li { flex-direction: column; gap: 4px; }
+  .timeline > li { flex-direction: column; gap: 4px; }
   .timeline .when { flex-basis: auto; }
+}
+
+
+/* ===== Responsive reading scale (Dec 2026) ===== */
+/* Grow with CSS viewport width, not physical monitor inches.
+   Keep readable line lengths and let browser zoom remain effective. */
+:root {
+  --content: clamp(46rem, 65vw, 92rem);
+  --reading-size: clamp(1.0625rem, calc(.85rem + .42vw), 1.5rem);
+  --detail-size: clamp(.9375rem, calc(.76rem + .36vw), 1.25rem);
+  --entry-size: clamp(1.125rem, calc(.90rem + .42vw), 1.5625rem);
+  --section-title-size: clamp(1.875rem, calc(1.38rem + 1.05vw), 3.25rem);
+}
+html { scroll-padding-top: 5rem; }
+body { font-size: var(--reading-size); line-height: 1.65; }
+.nav-inner {
+  max-width: min(100%, calc(var(--content) + 8rem));
+  gap: clamp(1.25rem, 2vw, 2.5rem);
+  padding: .85rem clamp(1.5rem, 3vw, 3rem);
+  padding-right: 4rem;
+}
+.nav-name { font-size: clamp(.95rem, calc(.83rem + .2vw), 1.2rem); }
+.nav-links { gap: clamp(1rem, 1.6vw, 2rem); }
+.nav-links a { font-size: clamp(.875rem, calc(.76rem + .2vw), 1.15rem); }
+.hero {
+  max-width: min(100%, var(--content));
+  padding: clamp(4rem, 6vw, 8rem) clamp(1.25rem, 4vw, 4rem)
+           clamp(4rem, 5vw, 7rem);
+}
+.hero-photo { width: clamp(11rem, 13vw, 18rem); height: clamp(11rem, 13vw, 18rem); }
+.hero-name { font-size: clamp(2.75rem, calc(1.7rem + 2.8vw), 6rem); }
+.hero-role { font-size: clamp(1.25rem, calc(1rem + .55vw), 2rem); }
+.hero-affil { font-size: var(--reading-size); }
+.hero-lab { font-size: var(--detail-size); }
+.hero-tagline { font-size: var(--entry-size); max-width: 48ch; }
+.hero-links a {
+  width: clamp(8rem, 9vw, 11rem);
+  font-size: var(--detail-size);
+  padding: .75em .5em;
+}
+.hero-updated, .small { font-size: clamp(.8125rem, calc(.71rem + .18vw), 1rem); }
+.section { padding: clamp(4rem, 5vw, 7rem) clamp(1.25rem, 4vw, 4rem); }
+.section h2 { font-size: var(--section-title-size); margin-bottom: clamp(2rem, 2.5vw, 3.5rem); }
+.sub { font-size: var(--detail-size); }
+.about p {
+  max-width: min(var(--content), 68ch);
+  font-size: var(--reading-size);
+  line-height: 1.8;
+}
+.timeline, .pubs, .talks, .pub-note {
+  max-width: min(var(--content), 88ch);
+}
+.timeline { padding-left: 2rem; }
+.timeline > li { padding-bottom: clamp(1.75rem, 2vw, 2.75rem); }
+.timeline > li::before { left: -2rem; top: .4rem; }
+.timeline .when { font-size: var(--detail-size); margin-bottom: .35rem; }
+.timeline .what { font-size: var(--reading-size); line-height: 1.55; }
+.timeline .what strong { font-size: var(--entry-size); }
+.timeline .note { font-size: var(--detail-size); margin-top: .3rem; }
+#experience .experience-details {
+  list-style: disc outside;
+  margin: .65rem 0 0;
+  padding-left: 1.35em;
+  color: var(--text);
+  font-size: var(--reading-size);
+  line-height: 1.65;
+}
+#experience .experience-details li { padding: 0; margin: .4em 0; }
+#experience .experience-details li::marker { color: var(--accent); font-size: 1.1em; }
+.pubs li { margin-bottom: clamp(1.5rem, 1.8vw, 2.5rem); }
+.pub-title { font-size: var(--entry-size); line-height: 1.5; }
+.pub-authors, .pub-venue { font-size: var(--detail-size); line-height: 1.6; }
+.pub-note { font-size: var(--detail-size); }
+.talks li { padding: clamp(1.2rem, 1.5vw, 2rem) 0; }
+.tag { font-size: clamp(.75rem, calc(.65rem + .2vw), .95rem); }
+.footer { padding: clamp(3rem, 4vw, 5rem) 1.25rem; }
+.pub-title, .pub-authors, .pub-venue, .timeline .what { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  :root { --content: 100%; }
+  .nav-inner { padding: .75rem 3.25rem .75rem 1.25rem; }
+  .nav-links { display: none; }
+  .hero { padding: 4rem 1.25rem; }
+  .hero-photo { width: 10.5rem; height: 10.5rem; margin-bottom: 1.5rem; }
+  .hero-name { font-size: clamp(2.4rem, 9vw, 3.5rem); }
+  .section { padding: 3.75rem 1.25rem; }
+  .timeline { padding-left: 1.65rem; }
+  .timeline > li::before { left: -1.65rem; }
+  .hero-links a { width: 8rem; }
+  .scroll-hint { right: .75rem; bottom: .75rem; font-size: 1.6rem; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nav-inner { gap: 1.25rem; }
+  .nav-links { gap: 1rem; }
 }
