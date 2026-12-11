@@ -6,6 +6,9 @@
   <title>Seung Yeon Seo — Research Profile</title>
   <meta name="description" content="Seung Yeon Seo — Ph.D. student in Electrical & Electronic Engineering at Yonsei University, researching generative AI, representation learning, and data-efficient learning.">
   <meta name="author" content="Seung Yeon Seo">
+  <link rel="alternate" hreflang="en" href="https://sy23seo.github.io/v2/">
+  <link rel="alternate" hreflang="ko" href="https://sy23seo.github.io/v2/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://sy23seo.github.io/v2/">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon-180x180.png">
   <link rel="stylesheet" href="../css/style.css?v=50">
@@ -52,7 +55,6 @@
     .v2 .hero-links {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; justify-content:start;}
     .v2 .hero-links a {width:100%; min-width:0; padding:.65em .3em; font-size:clamp(.875rem,calc(.72rem + .22vw),1.1rem); gap:.4rem;}
     .v2 .hero-updated {margin:1.3rem 0 .5rem;}
-    .v2 .version-link {font-size:.85em; color:var(--text-soft); display:inline-block;}
     .v2-main {min-width:0;}
     .v2 .section {padding:0 0 clamp(2rem,3.5vw,4rem); margin:0 0 clamp(2rem,3.5vw,4rem); border-bottom:1px solid var(--border); background:transparent; scroll-margin-top:1rem;}
     .v2 .section h2 {text-align:left; font-size:clamp(1.75rem,calc(1.25rem + .85vw),3rem); margin:0 0 clamp(1.3rem,2vw,2.5rem); line-height:1.2;}
@@ -88,10 +90,50 @@
       .v2 .section h2 {margin-bottom:1.5rem;}
     }
     @media print {
-      .v2 .nav,.v2 .version-link,.v2 .hero-links {display:none;}
+      .v2 .nav,.v2 .hero-links {display:none;}
       .v2-layout {display:block; padding:0;}
       .v2-profile {position:static;max-height:none;overflow:visible;border:0;}
     }
+
+    /* Bilingual navigation */
+    .v2 .nav-inner {padding-right:calc(var(--v2-gutter) + 9.5rem);}
+    .v2 .language-switch {
+      display:flex; align-items:center; gap:2px; position:absolute;
+      right:calc(var(--v2-gutter) + 2.75rem); top:50%; transform:translateY(-50%);
+      border:1px solid var(--border); border-radius:999px; padding:3px;
+      white-space:nowrap; font-size:.875rem; line-height:1.25;
+    }
+    .v2 .language-switch a {display:block; color:var(--text-soft); padding:.38rem .55rem; border-radius:999px; text-decoration:none; font-weight:500;}
+    .v2 .language-switch a[aria-current="page"] {color:var(--text); background:var(--bg-alt); font-weight:600;}
+    .v2 .language-switch a:hover {color:var(--accent);}
+    .v2 .language-switch a:focus-visible {outline-offset:2px;}
+    @media(max-width:1250px) {
+      .v2 .nav-inner {display:block; padding-right:var(--v2-gutter);}
+      .v2 .nav-name {display:inline-block; margin-right:9rem;}
+      .v2 .nav-links {display:flex; flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:thin; max-width:100%; margin-top:.5rem;}
+      .v2 .nav-links a {white-space:nowrap;}
+      .v2 .language-switch {top:.65rem; transform:none; right:calc(var(--v2-gutter) + 2.75rem);}
+      .v2 .theme-toggle {top:1.35rem;}
+      .v2-profile {top:7rem; max-height:calc(100dvh - 8rem);}
+      html {scroll-padding-top:7rem;}
+    }
+    @media(max-width:780px) {
+      .v2 .nav-inner {padding:.65rem 1.25rem;}
+      .v2 .language-switch {right:3.3rem; top:.5rem;}
+      .v2 .theme-toggle {top:1.2rem;}
+      .v2-profile {max-height:none; position:static;}
+    }
+    @media(max-width:360px) {
+      .v2 .nav-name {font-size:.82rem; margin-right:8rem;}
+      .v2 .language-switch {font-size:.78rem;}
+    }
+    html[lang="ko"] body.v2 {
+      font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+      word-break:keep-all; overflow-wrap:break-word;
+    }
+    html[lang="ko"] .v2 .hero-name {letter-spacing:-.035em;}
+    html[lang="ko"] .v2 .nav-name {letter-spacing:0;}
+
   </style>
 
 </head>
@@ -107,6 +149,10 @@
         <a href="#talks">Conference</a>
         <a href="#projects">Projects</a>
       </nav>
+      <div class="language-switch" role="group" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a href="ko/" lang="ko" hreflang="ko">한국어</a>
+      </div>
       <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">&#127773;</button>
     </div>
   </header>
@@ -126,7 +172,6 @@
         <a href="https://www.linkedin.com/in/seung-yeon-seo" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
       </div>
       <p class="hero-updated">Updated <span class="js-updated"></span></p>
-      <a class="version-link" href="../">← Classic layout (V1)</a>
     </div>
     </aside>
     <main class="v2-main" id="content">
@@ -408,6 +453,10 @@
     }
     syncThemeIcon();
 
+    // Keep the current section when switching languages.
+    document.querySelectorAll('.language-switch a:not([aria-current])').forEach(function (link) {
+      link.addEventListener('click', function () { if (location.hash) link.hash = location.hash; });
+    });
     var d = '12.11.2026';
     document.querySelectorAll('.js-updated').forEach(function (el) { el.textContent = d; });
 
