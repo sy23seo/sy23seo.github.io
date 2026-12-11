@@ -3,121 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seung Yeon Seo</title>
+  <title>Seung Yeon Seo — Research Profile</title>
   <meta name="description" content="Seung Yeon Seo — Ph.D. student in Electrical & Electronic Engineering at Yonsei University, researching generative AI, representation learning, and data-efficient learning.">
   <meta name="author" content="Seung Yeon Seo">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon-180x180.png">
-  <link rel="stylesheet" href="css/style.css?v=50">
+  <link rel="canonical" href="https://sy23seo.github.io/">
+  <link rel="alternate" hreflang="en" href="https://sy23seo.github.io/">
+  <link rel="alternate" hreflang="ko" href="https://sy23seo.github.io/?lang=ko">
+  <link rel="alternate" hreflang="x-default" href="https://sy23seo.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
+  <link rel="stylesheet" href="/css/style.css?v=50">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
-    /* Apply saved/system theme before paint to avoid flash */
+    /* Default to light; restore only an explicit V2 theme choice. */
     (function () {
       try {
-        var s = localStorage.getItem('theme');
-        if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        var s = localStorage.getItem('v2-theme');
+        if (s === 'dark') {
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
     })();
   </script>
-</head>
-<body>
 
-  <!-- Top navigation -->
-  <header class="nav">
+  <link rel="stylesheet" href="/v2/profile.css?v=20261211-3">
+
+<style>
+  /* Translations are inline text, not separate layout elements. */
+  .v2 .i18n-text { display:inline !important; }
+  .v2 .language-switch a { min-width:3.2rem; }
+  @media(max-width:360px){ .v2 .language-switch a { min-width:2.6rem; } }
+  .v2 .hero { text-align:center; }
+  .v2 .hero-photo { margin-inline:auto; }
+  .v2 .hero-name { white-space:nowrap; text-align:center; }
+</style>
+<style>
+  .v2 .cv-downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin: .8rem auto 0; padding-top:.75rem; border-top:1px solid var(--border); max-width:23rem; }
+  .v2 .cv-downloads[hidden], .v2 .cv-download[hidden] { display:none; }
+  .v2 .cv-download { display:flex; align-items:center; justify-content:center; gap:.4rem; min-width:0; padding:.65em .3em; border:1px solid var(--border); border-radius:999px; color:var(--accent); font-size:clamp(.875rem,calc(.72rem + .22vw),1.1rem); font-weight:500; text-decoration:none; }
+  .v2 .cv-download:hover { background:var(--bg-alt); border-color:var(--text-soft); }
+</style>
+</head>
+<body class="v2">
+<header class="nav">
     <div class="nav-inner">
-      <a class="nav-name" href="#top">Seung Yeon Seo</a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#talks">Conference</a>
-        <a href="#projects">Projects</a>
+      <a class="nav-name" href="#top"><span class="i18n-text" data-ko="서승연">Seung Yeon Seo</span></a>
+      <nav class="nav-links" aria-label="Sections" data-ko-aria-label="메뉴">
+        <a href="#about"><span class="i18n-text" data-ko="소개">About</span></a>
+        <a href="#education"><span class="i18n-text" data-ko="학력">Education</span></a>
+        <a href="#experience"><span class="i18n-text" data-ko="연구 경력">Experience</span></a>
+        <a href="#publications"><span class="i18n-text" data-ko="학술지 논문">Publications</span></a>
+        <a href="#talks"><span class="i18n-text" data-ko="학회 실적">Conference</span></a>
+        <a href="#projects"><span class="i18n-text" data-ko="연구과제">Projects</span></a>
       </nav>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">&#127773;</button>
+      <div class="nav-controls">
+        <div class="language-switch" role="group" aria-label="Language" data-ko-aria-label="언어 선택">
+          <a href="/?lang=en" lang="en" hreflang="en" data-language="en" aria-current="page">EN</a>
+          <a href="/?lang=ko" lang="ko" hreflang="ko" data-language="ko">한국어</a>
+        </div>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-ko-aria-label="다크 모드 전환">&#127773;</button>
+      </div>
     </div>
   </header>
-
-  <main id="top">
-
-    <!-- Hero -->
-    <section class="hero">
-      <img class="hero-photo" src="images/profile.jpg" alt="Seung Yeon Seo">
-      <h1 class="hero-name">Seung Yeon Seo</h1>
-      <p class="hero-role">Ph.D. Student, Electrical &amp; Electronic Engineering</p>
-      <p class="hero-affil">Yonsei University, Seoul, Korea</p>
-      <p class="hero-lab"><a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener">MILAB &mdash; Medical Imaging AI Lab</a> &middot; advised by <a href="https://scholar.google.com/citations?user=zE4cGg0AAAAJ&hl=en" target="_blank" rel="noopener">Prof. Dong-Hyun Kim</a></p>
-      <p class="hero-tagline">Generative AI &middot; Representation Learning<br>Data-Efficient Learning</p>
+  <div class="v2-layout" id="top">
+    <aside class="v2-profile" aria-label="Profile" data-ko-aria-label="프로필">
+<div class="hero">
+      <img class="hero-photo" src="/images/profile.jpg" alt="Seung Yeon Seo" data-ko-alt="서승연">
+      <h1 class="hero-name"><span class="i18n-text" data-ko="서승연">Seung Yeon Seo</span></h1>
+      <p class="hero-role"><span><span class="i18n-text" data-ko="박사과정">Ph.D. Student</span></span><span><span class="i18n-text" data-ko="전기전자공학">Electrical &amp; Electronic Engineering</span></span></p>
+      <p class="hero-affil"><span class="i18n-text" data-ko="연세대학교 · 대한민국 서울">Yonsei University, Seoul, Korea</span></p>
+      <p class="hero-lab"><span><a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener"><span class="i18n-text" data-ko="MILAB — 의료영상 AI 연구실">MILAB &mdash; Medical Imaging AI Lab</span></a></span><span><span class="i18n-text" data-ko="지도교수: ">Advised by </span><a href="https://scholar.google.com/citations?user=zE4cGg0AAAAJ&hl=en" target="_blank" rel="noopener"><span class="i18n-text" data-ko="김동현 교수">Prof. Dong-Hyun Kim</span></a></span></p>
+      <div class="hero-tagline">
+        <span><span class="i18n-text" data-ko="생성형 AI">Generative AI</span></span>
+        <span><span class="i18n-text" data-ko="표현 학습">Representation Learning</span></span>
+        <span><span class="i18n-text" data-ko="데이터 효율적 학습">Data-Efficient Learning</span></span>
+      </div>
       <div class="hero-links">
-        <a href="mailto:sy23.seo@yonsei.ac.kr" aria-label="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
-        <a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener" aria-label="Lab"><i class="fas fa-flask"></i><span>Lab</span></a>
+        <a href="mailto:sy23.seo@yonsei.ac.kr" aria-label="Email" data-ko-aria-label="이메일"><i class="fas fa-envelope"></i><span><span class="i18n-text" data-ko="이메일">Email</span></span></a>
+        <a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener" aria-label="Lab" data-ko-aria-label="연구실"><i class="fas fa-flask"></i><span><span class="i18n-text" data-ko="연구실">Lab</span></span></a>
         <a href="https://scholar.google.com/citations?user=7O6O2vkAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fab fa-google-scholar"></i><span>Scholar</span></a>
         <a href="https://www.linkedin.com/in/seung-yeon-seo" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
       </div>
-      <p class="hero-updated">Updated <span class="js-updated"></span></p>
-      <div class="hero-rule"></div>
-    </section>
-
-    <a class="scroll-hint" href="#about" aria-label="Scroll down" onclick="scrollDown(event)">&#128071;</a>
-
+      <div class="cv-downloads" aria-label="CV downloads" data-ko-aria-label="CV 다운로드" hidden>
+        <a class="cv-download" href="/v2/Seung_Yeon_Seo_CV_EN_Public.pdf" download="Seung_Yeon_Seo_CV_EN.pdf" hidden><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV (EN)</span></a>
+        <a class="cv-download" href="/v2/Seung_Yeon_Seo_CV_KR_Public.pdf" download="Seung_Yeon_Seo_CV_KR.pdf" hidden><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV (KR)</span></a>
+      </div>
+      <p class="hero-updated"><span class="i18n-text" data-ko="최종 업데이트 ">Updated </span><span class="js-updated"></span></p>
+    </div>
+    </aside>
+    <main class="v2-main" id="content">
     <!-- About -->
     <section id="about" class="section about">
-      <h2>About</h2>
-      <p>I am a Ph.D. student in Electrical and Electronic Engineering at Yonsei University, advised by Prof. Dong-Hyun Kim. My research interests are <b>generative AI, representation learning, and data-efficient learning</b>.</p>
+      <h2><span class="i18n-text" data-ko="소개">About</span></h2>
+      <p><span class="i18n-text" data-ko="연세대학교 전기전자공학 박사과정에 재학 중이며, 김동현 교수님의 지도를 받고 있습니다. 주요 연구 관심 분야는 ">I am a Ph.D. student in Electrical and Electronic Engineering at Yonsei University, advised by Prof. Dong-Hyun Kim. My research interests are </span><b><span class="i18n-text" data-ko="생성형 AI, 표현 학습 및 데이터 효율적 학습">generative AI, representation learning, and data-efficient learning</span></b><span class="i18n-text" data-ko="입니다.">.</span></p>
     </section>
 
     <!-- Education -->
     <section id="education" class="section alt">
-      <h2>Education</h2>
+      <h2><span class="i18n-text" data-ko="학력">Education</span></h2>
       <ul class="timeline">
         <li>
-          <span class="when">09.2023 &ndash; Present</span>
-          <span class="what"><strong>Ph.D. Student, Electrical &amp; Electronic Engineering</strong><br>Yonsei University &middot; Seoul, Korea<span class="note">Advisor: <a href="https://scholar.google.com/citations?user=zE4cGg0AAAAJ&hl=en" target="_blank" rel="noopener">Prof. Dong-Hyun Kim</a></span><span class="note">Expected graduation: 02.2028</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2023.09 &ndash; 현재">09.2023 &ndash; Present</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="전기전자공학 박사과정">Ph.D. Student, Electrical &amp; Electronic Engineering</span></strong><br><span class="i18n-text" data-ko="연세대학교 · 서울">Yonsei University &middot; Seoul, Korea</span><span class="note"><span class="i18n-text" data-ko="지도교수: ">Advisor: </span><a href="https://scholar.google.com/citations?user=zE4cGg0AAAAJ&hl=en" target="_blank" rel="noopener"><span class="i18n-text" data-ko="김동현 교수">Prof. Dong-Hyun Kim</span></a></span><span class="note"><span class="i18n-text" data-ko="박사학위 취득 예정: 2028.02">Expected graduation: 02.2028</span></span></span>
         </li>
         <li>
-          <span class="when">03.2020 &ndash; 08.2022</span>
-          <span class="what"><strong>M.S., Biomedical Engineering</strong><br>University of Ulsan &middot; Ulsan, Korea<br>Research at Asan Medical Center &middot; Seoul, Korea<span class="note">Thesis: <i>Unified Deep Learning-Based Mouse Brain MR Segmentation: Template-Based Individual Brain Positron Emission Tomography Volumes-of-Interest Generation Without Spatial Normalization in Mouse Alzheimer Model</i></span><span class="note">Advisors: <a href="https://scholar.google.com/citations?user=Upnps1EAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Jungsu S. Oh</a>, Prof. Segyeong Joo</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2020.03 &ndash; 2022.08">03.2020 &ndash; 08.2022</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="의공학 석사">M.S., Biomedical Engineering</span></strong><br><span class="i18n-text" data-ko="울산대학교 · 울산">University of Ulsan &middot; Ulsan, Korea</span><br><span class="i18n-text" data-ko="서울아산병원 연구 수행 · 서울">Research at Asan Medical Center &middot; Seoul, Korea</span><span class="note"><span class="i18n-text" data-ko="석사학위 논문: ">Thesis: </span><i>Unified Deep Learning-Based Mouse Brain MR Segmentation: Template-Based Individual Brain Positron Emission Tomography Volumes-of-Interest Generation Without Spatial Normalization in Mouse Alzheimer Model</i></span><span class="note"><span class="i18n-text" data-ko="지도교수: ">Advisors: </span><a href="https://scholar.google.com/citations?user=Upnps1EAAAAJ&hl=en" target="_blank" rel="noopener"><span class="i18n-text" data-ko="오정수 교수">Prof. Jungsu S. Oh</span></a><span class="i18n-text" data-ko=", 주세경 교수">, Prof. Segyeong Joo</span></span></span>
         </li>
         <li>
-          <span class="when">03.2013 &ndash; 02.2019</span>
-          <span class="what"><strong>B.S., Biomedical Engineering</strong><br>Konkuk University &middot; Chungju, Korea<span class="note">Advisor: Prof. Kyeong-Seop Kim</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2013.03 &ndash; 2019.02">03.2013 &ndash; 02.2019</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="의공학 학사">B.S., Biomedical Engineering</span></strong><br><span class="i18n-text" data-ko="건국대학교 · 충주">Konkuk University &middot; Chungju, Korea</span><span class="note"><span class="i18n-text" data-ko="지도교수: 김경섭 교수">Advisor: Prof. Kyeong-Seop Kim</span></span></span>
         </li>
       </ul>
     </section>
 
     <!-- Experience -->
     <section id="experience" class="section">
-      <h2>Research Experience</h2>
+      <h2><span class="i18n-text" data-ko="연구 경력">Research Experience</span></h2>
       <ul class="timeline">
         <li>
-          <span class="when">09.2023 &ndash; Present</span>
-          <div class="what"><strong>Ph.D. Student</strong><br>Medical Imaging AI Laboratory, Yonsei University
-            <ul class="experience-details">
-              <li>Development of generative models for image synthesis and cross-modality image translation.</li>
-              <li>Design of learning objectives for fine-detail preservation, including region-aware optimization.</li>
-              <li>Research on data-efficient learning and model adaptation with limited training data.</li>
-              <li>Development of mobile screen embedding compression methods to preserve retrieval and question answering performance.</li>
+          <span class="when"><span class="i18n-text" data-ko="2023.09 &ndash; 현재">09.2023 &ndash; Present</span></span>
+          <div class="what"><strong><span class="i18n-text" data-ko="박사과정">Ph.D. Student</span></strong><br><span class="i18n-text" data-ko="연세대학교 의료영상 AI 연구실
+            ">Medical Imaging AI Laboratory, Yonsei University
+            </span><ul class="experience-details">
+              <li><span class="i18n-text" data-ko="영상 합성 및 영상 모달리티 간 변환을 위한 생성형 AI 모델 개발.">Development of generative models for image synthesis and cross-modality image translation.</span></li>
+              <li><span class="i18n-text" data-ko="미세 영상 정보 보존을 위한 학습 목적함수 설계 및 영역 인지 최적화 연구.">Design of learning objectives for fine-detail preservation, including region-aware optimization.</span></li>
+              <li><span class="i18n-text" data-ko="제한된 학습 데이터를 활용한 데이터 효율적 학습 및 모델 적응 기법 연구.">Research on data-efficient learning and model adaptation with limited training data.</span></li>
+              <li><span class="i18n-text" data-ko="검색 및 질의응답 성능 유지를 위한 모바일 화면 임베딩 압축 기법 개발.">Development of mobile screen embedding compression methods to preserve retrieval and question answering performance.</span></li>
             </ul>
           </div>
         </li>
         <li>
-          <span class="when">01.2023 &ndash; 08.2023</span>
-          <div class="what"><strong>Research Assistant</strong><br><a href="https://www.samsunghospital.com/en/clinical-services.do" target="_blank" rel="noopener">Samsung Medical Center</a> · AI Research Center, Data Science Research Institute
-            <ul class="experience-details">
-              <li>Deep learning-based assessment of dementia severity using retinal fundus images.</li>
-              <li>Surgical video understanding for phase recognition and surgical skill assessment.</li>
+          <span class="when"><span class="i18n-text" data-ko="2023.01 &ndash; 2023.08">01.2023 &ndash; 08.2023</span></span>
+          <div class="what"><strong><span class="i18n-text" data-ko="연구원">Research Assistant</span></strong><br><a href="https://www.samsunghospital.com/en/clinical-services.do" target="_blank" rel="noopener"><span class="i18n-text" data-ko="삼성서울병원">Samsung Medical Center</span></a><span class="i18n-text" data-ko=" · 미래의학연구원 데이터사이언스연구소 AI연구센터
+            "> · AI Research Center, Data Science Research Institute
+            </span><ul class="experience-details">
+              <li><span class="i18n-text" data-ko="망막 안저영상 기반 딥러닝 치매 중증도 평가 연구.">Deep learning-based assessment of dementia severity using retinal fundus images.</span></li>
+              <li><span class="i18n-text" data-ko="수술 동영상 기반 수술 단계 인식 및 술기 숙련도 평가 연구.">Surgical video understanding for phase recognition and surgical skill assessment.</span></li>
             </ul>
           </div>
         </li>
         <li>
-          <span class="when">10.2019 &ndash; 12.2022</span>
-          <div class="what"><strong>Research Assistant</strong><br><a href="https://eng.amc.seoul.kr/gb/lang/main.do" target="_blank" rel="noopener">Asan Medical Center</a> · Department of Nuclear Medicine
-            <ul class="experience-details">
-              <li>Development of deep learning methods for automated medical image segmentation.</li>
-              <li>Quantitative PET and MRI analysis and automated measurement in clinical and preclinical imaging.</li>
+          <span class="when"><span class="i18n-text" data-ko="2019.10 &ndash; 2022.12">10.2019 &ndash; 12.2022</span></span>
+          <div class="what"><strong><span class="i18n-text" data-ko="연구원">Research Assistant</span></strong><br><a href="https://eng.amc.seoul.kr/gb/lang/main.do" target="_blank" rel="noopener"><span class="i18n-text" data-ko="서울아산병원">Asan Medical Center</span></a><span class="i18n-text" data-ko=" · 핵의학과
+            "> · Department of Nuclear Medicine
+            </span><ul class="experience-details">
+              <li><span class="i18n-text" data-ko="딥러닝 기반 의료영상 자동 분할 기법 개발.">Development of deep learning methods for automated medical image segmentation.</span></li>
+              <li><span class="i18n-text" data-ko="임상 및 전임상 PET·MRI 영상의 정량 분석 및 자동 측정 기법 연구.">Quantitative PET and MRI analysis and automated measurement in clinical and preclinical imaging.</span></li>
             </ul>
           </div>
         </li>
@@ -126,8 +159,8 @@
 
     <!-- Publications -->
     <section id="publications" class="section alt">
-      <h2>Journal Publications</h2>
-      <p class="pub-note">* First or co-first author; bold: own name.</p>
+      <h2><span class="i18n-text" data-ko="학술지 논문">Journal Publications</span></h2>
+      <p class="pub-note"><span class="i18n-text" data-ko="밑줄 제목 및 *: 제1저자/공동 제1저자, 굵은 글씨: 본인.">* First or co-first author; bold: own name.</span></p>
       <ol class="pubs">
         <li>
           <a class="pub-title" href="https://doi.org/10.1007/s00415-025-13280-0" target="_blank" rel="noopener">Neural and dopaminergic substrates of festinating gait in Parkinson's disease.</a>
@@ -199,129 +232,128 @@
 
     <!-- Talks -->
     <section id="talks" class="section">
-      <h2>Conference Contributions</h2>
+      <h2><span class="i18n-text" data-ko="학회 실적">Conference Contributions</span></h2>
       <ul class="talks">
         <li>
           <a class="pub-title" href="https://echo.ismrm.org/abstracts/view/d6255250-d34b-4255-8257-1728b0e4035c" target="_blank" rel="noopener">Pseudo-TOF Angiography from mGRE without additional TOF Acquisition via ControlNet-Conditioned Diffusion.</a>
           <span class="pub-authors"><b>Seung Yeon Seo</b>, Chuanjiang Cui, Daniel Kim, DongWook Kim, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ISMRM 2026, Cape Town, South Africa · 504-03-005. <span class="tag">Oral</span></span>
+          <span class="pub-venue">ISMRM 2026, Cape Town, South Africa · 504-03-005. <span class="tag"><span class="i18n-text" data-ko="구두 발표">Oral</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://echo.ismrm.org/program/ISMRM2026/at-a-glance/session/808" target="_blank" rel="noopener">Physics-Integrated Neural Network for fMRI Signal Recovery: Overcoming B0 Inhomogeneity Induced Signal Loss.</a>
           <span class="pub-authors">DongWook Kim, Kyu-Jin Jung, Chuanjiang Cui, SooHyoung Lee, Daniel Kim, <b>SeungYeon Seo</b>, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ISMRM 2026 · 567-01-011. <span class="tag">Co-author</span></span>
+          <span class="pub-venue">ISMRM 2026 · 567-01-011. <span class="tag"><span class="i18n-text" data-ko="공동저자">Co-author</span></span></span>
         </li>
         <li>
           <span class="pub-title">Sleep-Dependent Coupling among MR measured Parenchymal Conductivity, Hemodynamics, and CSF Dynamics.</span>
           <span class="pub-authors">DongWook Kim, Sung-Chul Jung, Kyu-Jin Jung, Changmin Ryu, Chuanjiang Cui, <b>Seung Yeon Seo</b>, Dong-Hyun Kim.</span>
-          <span class="pub-venue">EMPT 2026 · listed in advisor's CV. <span class="tag">Co-author</span></span>
+          <span class="pub-venue"><span class="i18n-text" data-ko="EMPT 2026 · 지도교수 CV에서 확인. ">EMPT 2026 · listed in advisor's CV. </span><span class="tag"><span class="i18n-text" data-ko="공동저자">Co-author</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://doi.org/10.1016/j.jns.2025.124233" target="_blank" rel="noopener">Brain correlates of festinating gait in Parkinson's disease.</a>
           <span class="pub-authors">Suk Yun Kang, Eek-Sung Lee, Min Seung Kim, Jungsu Oh, <b>Seung Yeon Seo</b>, Jae Seung Kim, You Mie Han, Suk Ki Chang, Sang Won Jo.</span>
-          <span class="pub-venue">WCN 2025 · Journal of the Neurological Sciences, 480(Suppl):124233. <span class="tag">Co-author · Poster</span></span>
+          <span class="pub-venue">WCN 2025 · Journal of the Neurological Sciences, 480(Suppl):124233. <span class="tag"><span class="i18n-text" data-ko="공동저자 · 포스터">Co-author · Poster</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://www.people-x.com/ICMRI/2025/ICMRI2025_Program_Book.pdf#page=37" target="_blank" rel="noopener">B0 Inhomogeneity Artifact Correction for Functional MRI Using Physics-Guided Single Subject Fitted Neural Network.</a>
           <span class="pub-authors">Dong Wook Kim, Kyu-Jin Jung, Chuanjiang Cui, Sooh yung Lee, Daniel Kim, <b>Seung Yeon Seo</b>, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ICMRI &amp; ASMRM 2025 · SS02-9. <span class="tag">Co-author</span></span>
+          <span class="pub-venue">ICMRI &amp; ASMRM 2025 · SS02-9. <span class="tag"><span class="i18n-text" data-ko="공동저자">Co-author</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://doi.org/10.58530/2025/1924" target="_blank" rel="noopener">Deep Learning-Based TOF-MRA Generation Using a Single mGRE Sequence for Enhanced Peripheral and Large Vessel Visualization: A Feasibility Study.</a>
           <span class="pub-authors"><b>Seung Yeon Seo</b>, Kyu-Jin Jung, DongWook Kim, Daniel Kim, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ISMRM 2025, Honolulu, HI, USA · 1924. <span class="tag">Poster</span></span>
+          <span class="pub-venue">ISMRM 2025, Honolulu, HI, USA · 1924. <span class="tag"><span class="i18n-text" data-ko="포스터">Poster</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://doi.org/10.58530/2025/1580" target="_blank" rel="noopener">Correction of Resting-State fMRI Data Contaminated by B0 Inhomogeneity Artifacts Using a Single-Subject Fitting Neural Network.</a>
           <span class="pub-authors">DongWook Kim, SooHyoung Lee, KyuJin Jung, <b>SeungYeon Seo</b>, Hyun-Joo Song, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ISMRM 2025 · 1580. <span class="tag">Co-author</span></span>
+          <span class="pub-venue">ISMRM 2025 · 1580. <span class="tag"><span class="i18n-text" data-ko="공동저자">Co-author</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://doi.org/10.58530/2024/3155" target="_blank" rel="noopener">Retrospective Automatic Motion Detection in fMRI using k-space information.</a>
           <span class="pub-authors">Dong Wook Kim, KyuJin Jung, Chuanjiang Cui, SooHyoung Lee, <b>SeungYeon Seo</b>, Dong-Hyun Kim.</span>
-          <span class="pub-venue">ISMRM 2024 · 3155. <span class="tag">Co-author</span></span>
+          <span class="pub-venue">ISMRM 2024 · 3155. <span class="tag"><span class="i18n-text" data-ko="공동저자">Co-author</span></span></span>
         </li>
         <li>
           <a class="pub-title" href="https://doi.org/10.1002/alz.064020" target="_blank" rel="noopener">MR-template-based volumes-of-interest generation in individual brain PET of mouse Alzheimer model not only without MR but also without spatial normalization.</a>
           <span class="pub-authors"><b>Seung Yeon Seo</b>, Jungsu S. Oh, Jae Seung Kim.</span>
-          <span class="pub-venue">Alzheimer's &amp; Dementia, 2023;19(S1). <span class="tag">Published abstract</span></span>
+          <span class="pub-venue">Alzheimer's &amp; Dementia, 2023;19(S1). <span class="tag"><span class="i18n-text" data-ko="게재 초록">Published abstract</span></span></span>
         </li>
         <li>
           <span class="pub-title">A highly reproducible ejection fraction estimation through PACS data-driven deep learning for automatic segmentation of diastole and systole regions of interest in ERNA scans.</span>
           <span class="pub-authors"><b>S. Seo</b>, J. Oh, B. Park, D. Lee, S. Han, D. Moon.</span>
-          <span class="pub-venue">EANM 2022, Barcelona, Spain · EPS-040. <span class="tag">E-poster</span></span>
+          <span class="pub-venue">EANM 2022, Barcelona, Spain · EPS-040. <span class="tag"><span class="i18n-text" data-ko="전자 포스터">E-poster</span></span></span>
         </li>
         <li>
           <span class="pub-title">Template-based individual brain PET volumes-of-interest generation without spatial normalization in mouse Alzheimer model without MR.</span>
           <span class="pub-authors"><b>Seo SY</b> et al..</span>
-          <span class="pub-venue">AAIC 2022, San Diego, CA, USA. <span class="tag">Poster</span></span>
+          <span class="pub-venue">AAIC 2022, San Diego, CA, USA. <span class="tag"><span class="i18n-text" data-ko="포스터">Poster</span></span></span>
         </li>
         <li>
           <span class="pub-title">Deep learning-based mouse brain parenchyma and region-of-interest segmentation: template-based individual brain ROI generation without spatial normalization.</span>
           <span class="pub-authors"><b>Seo SY</b> et al..</span>
-          <span class="pub-venue">Korean Society of Nuclear Medicine 2021, Seoul. <span class="tag">Young Investigator Award Competition</span></span>
+          <span class="pub-venue">Korean Society of Nuclear Medicine 2021, Seoul. <span class="tag"><span class="i18n-text" data-ko="신진연구자상 경연">Young Investigator Award Competition</span></span></span>
         </li>
         <li>
           <span class="pub-title">Quantitative analysis of brain FDG PET without 3D T1 MRI via deep learning-based cortical segmentation.</span>
           <span class="pub-authors"><b>Seo SY</b> et al..</span>
-          <span class="pub-venue">Korean Society of Nuclear Medicine 2020, Seoul. <span class="tag">Oral</span></span>
+          <span class="pub-venue">Korean Society of Nuclear Medicine 2020, Seoul. <span class="tag"><span class="i18n-text" data-ko="구두 발표">Oral</span></span></span>
         </li>
         <li>
           <span class="pub-title">Can probabilistic ROI-template quantification of F-18 Florbetaben (FBB) PET replace 3D T1 MR-based quantification?.</span>
           <span class="pub-authors"><b>Seo SY</b> et al..</span>
-          <span class="pub-venue">Korean Society of Nuclear Medicine 2020, Seoul. <span class="tag">Oral</span></span>
+          <span class="pub-venue">Korean Society of Nuclear Medicine 2020, Seoul. <span class="tag"><span class="i18n-text" data-ko="구두 발표">Oral</span></span></span>
         </li>
       </ul>
     </section>
 
     <!-- Projects -->
     <section id="projects" class="section alt">
-      <h2>Research Projects</h2>
-      <h3 class="sub">Government-Funded Research</h3>
+      <h2><span class="i18n-text" data-ko="연구과제">Research Projects</span></h2>
+      <h3 class="sub"><span class="i18n-text" data-ko="국가 연구개발 과제">Government-Funded Research</span></h3>
       <ul class="timeline">
         <li>
-          <span class="when">03.2025 – 02.2030</span>
-          <span class="what"><strong>Development of High-Resolution fMRI Based on Electromagnetic Property Changes for Precise Mapping of Brain Activation</strong><span class="note">NRF · RS-2025-00561616</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2025.03 – 2030.02">03.2025 – 02.2030</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="뇌 활성화 정밀 매핑을 위한 전자기 특성 변화 기반의 고해상도 fMRI 개발 연구">Development of High-Resolution fMRI Based on Electromagnetic Property Changes for Precise Mapping of Brain Activation</span></strong><span class="note"><span class="i18n-text" data-ko="한국연구재단 · RS-2025-00561616">NRF · RS-2025-00561616</span></span></span>
         </li>
         <li>
-          <span class="when">01.2023 – 12.2026</span>
-          <span class="what"><strong>Development of Medical Image-Based Intelligent Diagnosis Solution</strong><span class="note">IITP · RS-2020-II201461</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2023.01 – 2026.12">01.2023 – 12.2026</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="지능형 의료영상 진단 솔루션 개발">Development of Medical Image-Based Intelligent Diagnosis Solution</span></strong><span class="note"><span class="i18n-text" data-ko="정보통신기획평가원 · RS-2020-II201461">IITP · RS-2020-II201461</span></span></span>
         </li>
         <li>
-          <span class="when">09.2023 – 12.2023</span>
-          <span class="what"><strong>Development of AI-Based Ultrahigh-Speed MRI Software</strong><span class="note">KMDF · RS-2020-KD000062</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2023.09 – 2023.12">09.2023 – 12.2023</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="인공지능 기반 MRI 초고속 영상화 소프트웨어 혁신제품 개발">Development of AI-Based Ultrahigh-Speed MRI Software</span></strong><span class="note"><span class="i18n-text" data-ko="범부처의료기기연구개발사업단 · RS-2020-KD000062">KMDF · RS-2020-KD000062</span></span></span>
         </li>
         <li>
-          <span class="when">03.2021 – 02.2023</span>
-          <span class="what"><strong>Development of AI Based, Human Centered, Nuclear Molecular Imaging Advancement Technology</strong><span class="note">NRF · RS-2021-NR059781</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2021.03 – 2023.02">03.2021 – 02.2023</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="인공지능기반, 인간중심적 핵의학분자영상 고도화 기술 개발">Development of AI Based, Human Centered, Nuclear Molecular Imaging Advancement Technology</span></strong><span class="note"><span class="i18n-text" data-ko="한국연구재단 · RS-2021-NR059781">NRF · RS-2021-NR059781</span></span></span>
         </li>
         <li>
-          <span class="when">01.2020 – 12.2022</span>
-          <span class="what"><strong>Development of Radiopharmaceuticals for Precision Molecular Imaging of Brain Diseases and Cancer</strong><span class="note">KHIDI · RS-2018-KH049510</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2020.01 – 2022.12">01.2020 – 12.2022</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="뇌질환 및 암 정밀분자영상 의약품 개발">Development of Radiopharmaceuticals for Precision Molecular Imaging of Brain Diseases and Cancer</span></strong><span class="note"><span class="i18n-text" data-ko="한국보건산업진흥원 · RS-2018-KH049510">KHIDI · RS-2018-KH049510</span></span></span>
         </li>
         <li>
-          <span class="when">07.2020 – 12.2022</span>
-          <span class="what"><strong>Development of Standardization/Harmonization System for Multicenter/Multiparametric (Radiomics/Connectomics) Biomarker and its Application to Brain Tumor Precision Medicine</strong><span class="note">NRF · RS-2020-NR046050</span></span>
+          <span class="when"><span class="i18n-text" data-ko="2020.07 – 2022.12">07.2020 – 12.2022</span></span>
+          <span class="what"><strong><span class="i18n-text" data-ko="다기관 및 다중바이오마커(radiomics/connectomics) 표준화/평준화 시스템 구축에 기반한 뇌종양 방사선/항암치료 정밀의료기술 개발">Development of Standardization/Harmonization System for Multicenter/Multiparametric (Radiomics/Connectomics) Biomarker and its Application to Brain Tumor Precision Medicine</span></strong><span class="note"><span class="i18n-text" data-ko="한국연구재단 · RS-2020-NR046050">NRF · RS-2020-NR046050</span></span></span>
         </li>
       </ul>
     </section>
 
-  </main>
-
-  <footer class="footer">
+<footer class="footer">
     <p><a href="mailto:sy23.seo@yonsei.ac.kr">sy23.seo@yonsei.ac.kr</a> &middot; <a href="mailto:sy23.seo@gmail.com">sy23.seo@gmail.com</a></p>
-    <p class="muted"><a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener">Medical Imaging Artificial Intelligence Laboratory</a>, Yonsei University</p>
-    <p class="muted">Engineering Hall 3, Room C218 &middot; Seoul, Korea</p>
-    <p class="muted small">Last updated <span class="js-updated"></span> &middot; &copy; Seung Yeon Seo</p>
+    <p class="muted"><a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener"><span class="i18n-text" data-ko="의료영상 AI 연구실">Medical Imaging Artificial Intelligence Laboratory</span></a><span class="i18n-text" data-ko=", 연세대학교">, Yonsei University</span></p>
+    <p class="muted"><span class="i18n-text" data-ko="제3공학관 C218호 · 대한민국 서울">Engineering Hall 3, Room C218 &middot; Seoul, Korea</span></p>
+    <p class="muted small"><span class="i18n-text" data-ko="최종 업데이트 ">Last updated </span><span class="js-updated"></span> &middot; &copy; Seung Yeon Seo</p>
   </footer>
-
+    </main>
+  </div>
   <script>
     function toggleTheme() {
       var root = document.documentElement;
       var btn = document.querySelector('.theme-toggle');
       function apply() {
         root.classList.toggle('dark');
-        try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+        try { localStorage.setItem('v2-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
         syncThemeIcon();
       }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
@@ -342,23 +374,68 @@
     }
     syncThemeIcon();
 
-    var d = '12.11.2026';
-    document.querySelectorAll('.js-updated').forEach(function (el) { el.textContent = d; });
-
-    var sh = document.querySelector('.scroll-hint');
-    function updateHint() {
-      if (!sh) return;
-      var atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
-      sh.classList.toggle('hide', atBottom);
-    }
-    window.addEventListener('scroll', updateHint, { passive: true });
-    window.addEventListener('resize', updateHint);
-    updateHint();
-    function scrollDown(e) {
-      if (e) e.preventDefault();
-      window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
-    }
+    // One document, one layout. Only translated text and labels change.
+    (function () {
+      var textNodes = Array.from(document.querySelectorAll('.i18n-text[data-ko]')).map(function(el) {
+        return { el:el, en:el.textContent, ko:el.getAttribute('data-ko') };
+      });
+      var labels = [];
+      ['aria-label','alt'].forEach(function(attr) {
+        document.querySelectorAll('[data-ko-'+attr+']').forEach(function(el) {
+          labels.push({el:el, attr:attr, en:el.getAttribute(attr), ko:el.getAttribute('data-ko-'+attr)});
+        });
+      });
+      var buttons = Array.from(document.querySelectorAll('[data-language]'));
+      var englishDescription = document.querySelector('meta[name="description"]').content;
+      function currentLanguage() {
+        return new URLSearchParams(location.search).get('lang') === 'ko' ? 'ko' : 'en';
+      }
+      function applyLanguage(lang) {
+        var y = window.scrollY;
+        document.documentElement.lang = lang;
+        textNodes.forEach(function(item) {item.el.textContent = item[lang];});
+        labels.forEach(function(item) {item.el.setAttribute(item.attr,item[lang]);});
+        buttons.forEach(function(link) {
+          if (link.dataset.language === lang) link.setAttribute('aria-current','page');
+          else link.removeAttribute('aria-current');
+        });
+        document.title = lang === 'ko' ? '서승연 — 연구자 홈페이지' : 'Seung Yeon Seo — Research Profile';
+        document.querySelector('meta[name="description"]').content = lang === 'ko'
+          ? '서승연 — 연세대학교 전기전자공학 박사과정. 생성형 AI, 표현 학습 및 데이터 효율적 학습 연구.' : englishDescription;
+        document.querySelectorAll('.js-updated').forEach(function(el) {el.textContent = lang === 'ko' ? '2026.12.11' : '12.11.2026';});
+        window.scrollTo({top:y,behavior:'instant'});
+      }
+      buttons.forEach(function(link) {
+        link.addEventListener('click',function(event) {
+          if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          var lang = link.dataset.language;
+          if(lang === currentLanguage()) return;
+          var url = new URL(location.href);
+          url.searchParams.set('lang',lang);
+          history.pushState(null,'',url);
+          applyLanguage(lang);
+        });
+      });
+      window.addEventListener('popstate',function() {applyLanguage(currentLanguage());});
+      applyLanguage(currentLanguage());
+    })();
   </script>
-
+<script>
+  // Only display public CV download links when the PDF assets are deployed.
+  (function () {
+    var group = document.querySelector('.cv-downloads');
+    if (!group) return;
+    group.querySelectorAll('.cv-download').forEach(function (link) {
+      fetch(link.href, {method:'HEAD',cache:'no-store'}).then(function (response) {
+        var type = response.headers.get('content-type') || '';
+        if (response.ok && /application\/pdf/i.test(type)) {
+          link.hidden = false;
+          group.hidden = false;
+        }
+      }).catch(function () {});
+    });
+  })();
+</script>
 </body>
 </html>
