@@ -37,6 +37,12 @@
   .v2 .hero-photo { margin-inline:auto; }
   .v2 .hero-name { white-space:nowrap; text-align:center; }
 </style>
+<style>
+  .v2 .cv-downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin: .8rem auto 0; padding-top:.75rem; border-top:1px solid var(--border); max-width:23rem; }
+  .v2 .cv-downloads[hidden], .v2 .cv-download[hidden] { display:none; }
+  .v2 .cv-download { display:flex; align-items:center; justify-content:center; gap:.4rem; min-width:0; padding:.65em .3em; border:1px solid var(--border); border-radius:999px; color:var(--accent); font-size:clamp(.875rem,calc(.72rem + .22vw),1.1rem); font-weight:500; text-decoration:none; }
+  .v2 .cv-download:hover { background:var(--bg-alt); border-color:var(--text-soft); }
+</style>
 </head>
 <body class="v2">
 <header class="nav">
@@ -77,6 +83,10 @@
         <a href="https://kimchi.yonsei.ac.kr" target="_blank" rel="noopener" aria-label="Lab" data-ko-aria-label="연구실"><i class="fas fa-flask"></i><span><span class="i18n-text" data-ko="연구실">Lab</span></span></a>
         <a href="https://scholar.google.com/citations?user=7O6O2vkAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fab fa-google-scholar"></i><span>Scholar</span></a>
         <a href="https://www.linkedin.com/in/seung-yeon-seo" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
+      </div>
+      <div class="cv-downloads" aria-label="CV downloads" data-ko-aria-label="CV 다운로드" hidden>
+        <a class="cv-download" href="/v2/Seung_Yeon_Seo_CV_EN_Public.pdf" download="Seung_Yeon_Seo_CV_EN.pdf" hidden><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV (EN)</span></a>
+        <a class="cv-download" href="/v2/Seung_Yeon_Seo_CV_KR_Public.pdf" download="Seung_Yeon_Seo_CV_KR.pdf" hidden><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV (KR)</span></a>
       </div>
       <p class="hero-updated"><span class="i18n-text" data-ko="최종 업데이트 ">Updated </span><span class="js-updated"></span></p>
     </div>
@@ -410,5 +420,21 @@
       applyLanguage(currentLanguage());
     })();
   </script>
+<script>
+  // Only display public CV download links when the PDF assets are deployed.
+  (function () {
+    var group = document.querySelector('.cv-downloads');
+    if (!group) return;
+    group.querySelectorAll('.cv-download').forEach(function (link) {
+      fetch(link.href, {method:'HEAD',cache:'no-store'}).then(function (response) {
+        var type = response.headers.get('content-type') || '';
+        if (response.ok && /application\/pdf/i.test(type)) {
+          link.hidden = false;
+          group.hidden = false;
+        }
+      }).catch(function () {});
+    });
+  })();
+</script>
 </body>
 </html>
